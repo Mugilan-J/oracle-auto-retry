@@ -3,7 +3,7 @@ name: Oracle VM Auto Retry
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/12 * * * *"
   workflow_dispatch:
 
 permissions:
