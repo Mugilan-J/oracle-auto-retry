@@ -106,5 +106,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
-  
+    try:
+        main()
+
+    except oci.exceptions.ServiceError as error:
+        if error.status == 429:
+            print("Rate limited. Cooling down for 60 minutes.")
+        else:
+            print(f"Oracle API error: {error.status}")
+
+        raise SystemExit(1)
